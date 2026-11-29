@@ -7,7 +7,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Notifications
 
-import qs.Core.Utils
+import qs.Core.Utilities
 
 Singleton {
     property alias notifications: _NotificationServer.trackedNotifications

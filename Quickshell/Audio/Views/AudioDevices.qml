@@ -5,10 +5,10 @@ import QtQuick.Layouts
 
 import Quickshell.Services.Pipewire
 
-import qs.Core.Config
+import qs.Core.Configurations
 import qs.Audio.Services
-import qs.Shared.Components
-import qs.Shared.Containers
+import qs.Core.Components
+import qs.Core.Containers
 
 ColumnLayout {
     id: root

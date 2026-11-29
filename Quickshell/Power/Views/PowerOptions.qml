@@ -3,10 +3,10 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import qs.Core.Config
-import qs.Core.Events
+import qs.Core.Configurations
+import qs.Session.Services
 import qs.Power.Services
-import qs.Shared.Components
+import qs.Core.Components
 
 RowLayout {
     id: root
@@ -49,7 +49,7 @@ RowLayout {
                 desc: "Lock session",
                 vector: "Lock.svg",
                 accent: Constants.power_color_lock,
-                action: () => EventOrchestrator.lockDevice()
+                action: () => SessionContext.lock() 
             }
         ]
 

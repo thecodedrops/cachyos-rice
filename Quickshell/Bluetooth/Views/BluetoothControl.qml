@@ -4,9 +4,9 @@ import QtQuick
 
 import Quickshell.Bluetooth
 
-import qs.Core.Config
+import qs.Core.Configurations
 import qs.Bluetooth.Services
-import qs.Shared.Components
+import qs.Core.Components
 
 ClickableWithSweep {
     id: root

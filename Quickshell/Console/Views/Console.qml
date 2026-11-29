@@ -5,19 +5,18 @@ import QtQuick.Layouts
 
 import Quickshell
 
-import qs.Core.Config
-import qs.Core.Events
-import qs.Shared.Components
-import qs.Shared.Containers
+import qs.Core.Configurations
+import qs.Core.Services
+import qs.Core.Components
+import qs.Core.Containers
 import qs.Power.Views
 import qs.Audio.Views
 import qs.Session.Services
-import qs.Session.Views
 import qs.Display.Views
 import qs.Network.Views
 import qs.Battery.Views
 import qs.Bluetooth.Views
-import qs.Applications.Views
+import qs.Spotlight.Views
 
 StyledBox {
     id: root
@@ -182,7 +181,7 @@ StyledBox {
             }
 
             KeepAwakeControl {
-                inhibitor: IdleService.idle_inhibitor
+                inhibitor: SessionContext.idle_inhibitor
                 persist_border_color: false
                 radius: (active) ? Constants.icon_size : Constants.radius
             }

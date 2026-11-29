@@ -6,9 +6,9 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 
-import qs.Core.Config
-import qs.Core.Events
-import qs.Shared.Components
+import qs.Core.Configurations
+import qs.Core.Services
+import qs.Core.Components
 
 StyledBox {
     id: control

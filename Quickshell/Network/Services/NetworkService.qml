@@ -5,7 +5,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Networking
 
-import qs.Core.Process
+import qs.Session.Process
 
 Singleton {
     id: root

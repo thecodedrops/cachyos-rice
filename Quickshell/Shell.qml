@@ -1,33 +1,30 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Effects
 
 import Quickshell
 import Quickshell.Io
-import Quickshell.Wayland
 import Quickshell.Services.Polkit
 import Quickshell.Services.UPower
 
-import qs.Core.Config
-import qs.Core.Events
-import qs.Core.IPC
-import qs.Core.Utils
+import qs.Core.Configurations
+import qs.Core.Services
+import qs.Core.Utilities
 import qs.Audio.Services
 import qs.Battery.Services
 import qs.Console.Views
 import qs.Display.Services
 import qs.Notifications.Views
 import qs.OSD.Views
-import qs.Polkit.Views
+import qs.Session.Lock
+import qs.Session.Polkit
 import qs.Session.Services
-import qs.Session.Views
+import qs.Widgets
 
 ShellRoot {
     id: shell
 
     Process {
-        id: _ProcessWallpaperProvider
         running: true
         command: ["swaybg", "-i", Debug.uri(Constants.system_wallpaper_path), "-m", "fill"]
     }
@@ -46,9 +43,7 @@ ShellRoot {
             EventOrchestrator.osdTriggerEvent(EventOrchestrator._SCREEN_CAPTURE_EVENT, true, null);
         }
 
-        function lock() {
-            lock.locked = true;
-        }
+        function lock() { _LockProvider.locked = true; }
     }
 
     Variants {
@@ -143,16 +138,13 @@ ShellRoot {
 
         Connections {
             target: BacklightService
-
             function onBrightnessChanged() {
                 EventOrchestrator.osdTriggerEvent(EventOrchestrator._BACKLIGHT_CHANGE_EVENT, false, null);
             }
         }
 
-        // Idle monitor reactions (kept decoupled from Session/IdleService)
         Connections {
-            target: IdleService
-
+            target: SessionContext
             function onDimRequested(isIdle) {
                 Debug.log(["Idle Monitor"], isIdle
                     ? `Lowering brightness to ${systemEvents.low_brightness_level}%`
@@ -180,33 +172,20 @@ ShellRoot {
             }
         }
 
+        Connections {
+            target: SessionContext
+            function onLock() { _LockProvider.locked = true; }
+        }
+
         // Native Quickshell Polkit Agent backend
         PolkitAgent {
             id: agent
             onIsActiveChanged: {
-                if (agent.isActive) EventOrchestrator.polkitEvent(agent);
+                if (isActive) SessionContext.polkitEvent(this);
             }
         }
-    }
 
-    BatteryMonitor { device: UPower.displayDevice }
-
-    LockContext {
-        id: lockContext
-        onUnlocked: lock.locked = false
-    }
-
-    Connections {
-        target: EventOrchestrator
-        function onLockDevice() {
-            lock.locked = true;
-        }
-    }
-
-    WlSessionLock {
-        id: lock
-        locked: false
-
-        LockSurface { context: lockContext }
+        BatteryMonitor { device: UPower.displayDevice }
+        LockProvider { id: _LockProvider }
     }
 }

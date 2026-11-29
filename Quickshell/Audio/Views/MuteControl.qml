@@ -1,8 +1,8 @@
 import QtQuick
 
-import qs.Core.Config
+import qs.Core.Configurations
 import qs.Audio.Services
-import qs.Shared.Components
+import qs.Core.Components
 
 ClickableWithAccent {
     readonly property bool muted: PipewireService.defaultMicrophone?.audio?.muted ?? false

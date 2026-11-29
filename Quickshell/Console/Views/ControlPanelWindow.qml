@@ -5,8 +5,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-import qs.Core.Config
-import qs.Core.Events
+import qs.Core.Configurations
+import qs.Core.Services
 
 // qmllint disable
 PanelWindow {

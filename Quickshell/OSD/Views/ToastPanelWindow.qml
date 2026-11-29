@@ -5,9 +5,9 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-import qs.Core.Config
-import qs.Core.Events
-import qs.Shared.Components
+import qs.Core.Configurations
+import qs.Core.Services
+import qs.Core.Components
 import qs.Audio.Views
 import qs.Display.Views
 import qs.Capture.Views

@@ -4,8 +4,8 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-import qs.Core.Process
-import qs.Core.Utils
+import qs.Session.Process
+import qs.Core.Utilities
 
 Singleton {
     id: service

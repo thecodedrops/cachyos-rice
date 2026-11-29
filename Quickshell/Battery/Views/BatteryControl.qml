@@ -4,8 +4,8 @@ import QtQuick
 
 import Quickshell.Services.UPower
 
-import qs.Core.Config
-import qs.Shared.Components
+import qs.Core.Configurations
+import qs.Core.Components
 
 ClickableWithSweep {
     id: root

@@ -3,8 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import qs.Core.Config
-import qs.Shared.Components
+import qs.Core.Configurations
+import qs.Core.Components
 
 StyledBox {
     id: control

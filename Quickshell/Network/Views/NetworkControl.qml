@@ -4,9 +4,9 @@ import QtQuick
 
 import Quickshell.Networking
 
-import qs.Core.Config
+import qs.Core.Configurations
 import qs.Network.Services
-import qs.Shared.Components
+import qs.Core.Components
 
 ClickableWithSweep {
     id: root

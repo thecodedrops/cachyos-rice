@@ -5,9 +5,9 @@ import QtQuick.Layouts
 
 import Quickshell.Networking
 
-import qs.Core.Config
-import qs.Shared.Components
-import qs.Shared.Containers
+import qs.Core.Configurations
+import qs.Core.Components
+import qs.Core.Containers
 
 ColumnLayout {
     id: root

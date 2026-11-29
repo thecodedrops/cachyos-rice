@@ -4,9 +4,9 @@ import QtQuick
 
 import Quickshell
 
-import qs.Core.Config
+import qs.Core.Configurations
 import qs.Display.Services
-import qs.Shared.Components
+import qs.Core.Components
 
 Item {
     id: root

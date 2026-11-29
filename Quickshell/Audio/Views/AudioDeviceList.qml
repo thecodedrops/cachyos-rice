@@ -6,8 +6,8 @@ import QtQuick.Controls
 
 import Quickshell.Services.Pipewire
 
-import qs.Core.Config
-import qs.Shared.Components
+import qs.Core.Configurations
+import qs.Core.Components
 
 ColumnLayout {
     id: root

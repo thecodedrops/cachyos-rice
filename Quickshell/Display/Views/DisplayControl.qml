@@ -2,8 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 
-import qs.Core.Config
-import qs.Shared.Components
+import qs.Core.Configurations
+import qs.Core.Components
 
 ClickableWithAccent {
     size: Constants.icon_size

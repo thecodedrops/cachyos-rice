@@ -3,11 +3,11 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import qs.Core.Config
-import qs.Core.IPC
-import qs.Core.Utils
+import qs.Core.Configurations
+import qs.Core.Services
+import qs.Core.Utilities
 import qs.Notifications.Services
-import qs.Shared.Components
+import qs.Core.Components
 
 Clickable {
     id: delegate_item

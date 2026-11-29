@@ -5,8 +5,8 @@ import QtQuick.Layouts
 
 import Quickshell.Services.UPower
 
-import qs.Core.Config
-import qs.Shared.Components
+import qs.Core.Configurations
+import qs.Core.Components
 
 RowLayout {
     id: root

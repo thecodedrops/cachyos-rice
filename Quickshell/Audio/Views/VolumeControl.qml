@@ -3,9 +3,9 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-import qs.Core.Config
+import qs.Core.Configurations
 import qs.Audio.Services
-import qs.Shared.Components
+import qs.Core.Components
 
 Rectangle {
     id: root

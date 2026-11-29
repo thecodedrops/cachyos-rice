@@ -6,7 +6,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-import qs.Core.Process
+import qs.Session.Process
 
 Singleton {
     id: service

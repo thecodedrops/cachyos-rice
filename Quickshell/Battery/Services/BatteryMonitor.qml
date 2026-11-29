@@ -5,7 +5,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.UPower
 
-import qs.Core.Config
+import qs.Core.Configurations
 import qs.Notifications.Services
 
 Scope {

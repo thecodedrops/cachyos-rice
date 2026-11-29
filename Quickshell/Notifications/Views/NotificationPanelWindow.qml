@@ -5,7 +5,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-import qs.Core.Config
+import qs.Core.Configurations
 import qs.Notifications.Services
 
 // qmllint disable
