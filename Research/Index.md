@@ -1,4 +1,11 @@
+##  Bugs / Warnings
+- KeepAwakeControl at `@Console/Views/Console.qml[184:13]`: Binding loop detected for property "active".
+
 ## Improvements
+
+### Restructure into domain-driven directories
+Instead of everything (i.e. Services, Views etc.) being always shared, move towards modules (directories) that are mostly standalone - keeping views and related services close to each other.
+> Use of Core or Shared modules can still cater for abstract dependencies that play a role across the whole project.
 
 ### Process management
 The shell launches many processes - some of which stay alive in the background (e.g. `swaybg`).

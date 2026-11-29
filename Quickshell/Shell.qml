@@ -9,13 +9,19 @@ import Quickshell.Wayland
 import Quickshell.Services.Polkit
 import Quickshell.Services.UPower
 
-import qs
-import qs.Widgets
-import qs.Layouts
-import qs.Services
-import qs.Utilities
-import qs.Views.System
-import qs.Views.Battery
+import qs.Core.Config
+import qs.Core.Events
+import qs.Core.IPC
+import qs.Core.Utils
+import qs.Audio.Services
+import qs.Battery.Services
+import qs.Console.Views
+import qs.Display.Services
+import qs.Notifications.Views
+import qs.OSD.Views
+import qs.Polkit.Views
+import qs.Session.Services
+import qs.Session.Views
 
 ShellRoot {
     id: shell
@@ -23,7 +29,7 @@ ShellRoot {
     Process {
         id: _ProcessWallpaperProvider
         running: true
-        command: [ "swaybg", "-i", Debug.uri(Constants.system_wallpaper_path), "-m", "fill" ]
+        command: ["swaybg", "-i", Debug.uri(Constants.system_wallpaper_path), "-m", "fill"]
     }
 
     IpcHandler {
@@ -41,7 +47,7 @@ ShellRoot {
         }
 
         function lock() {
-            lock.locked = true
+            lock.locked = true;
         }
     }
 
@@ -60,7 +66,7 @@ ShellRoot {
             // OSD Overlay Lifecycle
             Connections {
                 target: EventOrchestrator
-                
+
                 function onOsdTriggerEvent() { scope.osd_active = true; }
                 function onOsdDismissCompleted() { scope.osd_active = false; gc(); }
 
@@ -87,9 +93,9 @@ ShellRoot {
                 }
             }
 
-            ToastPanelWindow { screen: scope.screen; visible: scope.osd_active; }
-            NotificationPanelWindow { screen: scope.screen; }
-            PolkitPanelWindow { screen: scope.screen; }
+            ToastPanelWindow { screen: scope.screen; visible: scope.osd_active }
+            NotificationPanelWindow { screen: scope.screen }
+            PolkitPanelWindow { screen: scope.screen }
 
             // --- Desktop Background Clock ---
             DesktopDateWidget { screen: scope.screen }
@@ -105,6 +111,12 @@ ShellRoot {
     }
 
     Scope {
+        id: systemEvents
+
+        property int cached_brightness: -1
+        readonly property bool brightness_is_cached: cached_brightness > -1
+        readonly property int low_brightness_level: 0
+
         Connections {
             target: Quickshell
             function onScreensChanged() {
@@ -113,13 +125,13 @@ ShellRoot {
                 });
             }
 
-            Component.onCompleted: DisplayService.init();
+            Component.onCompleted: DisplayService.init()
         }
 
         // Audio change listeners
         Connections {
             target: PipewireService.defaultSink?.audio ?? null
-            
+
             function onVolumeChanged() {
                 EventOrchestrator.osdTriggerEvent(EventOrchestrator._VOLUME_CHANGE_EVENT, false, null);
             }
@@ -137,21 +149,52 @@ ShellRoot {
             }
         }
 
+        // Idle monitor reactions (kept decoupled from Session/IdleService)
+        Connections {
+            target: IdleService
+
+            function onDimRequested(isIdle) {
+                Debug.log(["Idle Monitor"], isIdle
+                    ? `Lowering brightness to ${systemEvents.low_brightness_level}%`
+                    : `Restoring brightness to ${systemEvents.cached_brightness}%`);
+
+                if (isIdle) {
+                    systemEvents.cached_brightness = systemEvents.brightness_is_cached
+                        ? systemEvents.cached_brightness
+                        : BacklightService.brightness;
+                    BacklightService.set(systemEvents.low_brightness_level);
+                } else {
+                    BacklightService.set(systemEvents.cached_brightness);
+                    systemEvents.cached_brightness = -1;
+                }
+            }
+
+            function onSleepRequested(isIdle) {
+                Debug.log(["Idle Monitor"], isIdle ? "Sleeping monitors" : "Waking Monitors");
+
+                if (isIdle) {
+                    Quickshell.screens.map((e) => MangoIPCService.sleep_monitor(e.name));
+                } else {
+                    Quickshell.screens.map((e) => MangoIPCService.wake_monitor(e.name));
+                }
+            }
+        }
+
         // Native Quickshell Polkit Agent backend
         PolkitAgent {
             id: agent
             onIsActiveChanged: {
-                if (agent.isActive) EventOrchestrator.polkitEvent(agent)
+                if (agent.isActive) EventOrchestrator.polkitEvent(agent);
             }
         }
     }
 
     BatteryMonitor { device: UPower.displayDevice }
 
-	LockContext {
-		id: lockContext
-		onUnlocked: lock.locked = false;
-	}
+    LockContext {
+        id: lockContext
+        onUnlocked: lock.locked = false
+    }
 
     Connections {
         target: EventOrchestrator
@@ -160,10 +203,10 @@ ShellRoot {
         }
     }
 
-	WlSessionLock {
-		id: lock
-		locked: false
+    WlSessionLock {
+        id: lock
+        locked: false
 
         LockSurface { context: lockContext }
-	}
+    }
 }
