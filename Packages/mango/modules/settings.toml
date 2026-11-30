@@ -6,7 +6,7 @@ QS_ICON_THEME = 						"Adwaita"
 QT_QPA_PLATFORM = 						"Wayland;xcb"
 
 [var]
-TERMINAL =                              "foot"
+TERMINAL =                              "kitty --single-instance"
 FILE_MANAGER =                          "~/.local/apps/hyprfm/hyprfm"
 
 [global]
