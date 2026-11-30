@@ -59,7 +59,7 @@ PROMPT_NEEDS_NEWLINE=false
 
 precmd() {
   if [[ "$PROMPT_NEEDS_NEWLINE" == true ]]; then
-    echo
+    echo ''
   fi
   PROMPT_NEEDS_NEWLINE=true
 }
@@ -68,11 +68,6 @@ clear() {
   PROMPT_NEEDS_NEWLINE=false
   command clear
 }
-
-# Initialize Starship Prompt
-if command -v starship &> /dev/null; then
-    eval "$(starship init zsh)"
-fi
 
 # --- Custom Aliases (Optimized Native Zsh Loop) ---
 for aliases_file in $ZDOTDIR/.aliases.*.zsh(N); do
@@ -95,3 +90,13 @@ bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
 
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# Fast fetch on open
+if command -v fastfetch &> /dev/null; then
+    fastfetch
+fi
+
+# Initialize Starship Prompt
+if command -v starship &> /dev/null; then
+    eval "$(starship init zsh)"
+fi

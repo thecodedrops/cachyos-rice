@@ -31,28 +31,29 @@
       "key": " Host",
       "keyColor": "magenta"
     },
-    // {
-    //   "type": "wm",
-    //   "keyColor": "magenta",
-    //   "key": " Session"
-    // },
     {
-      "type": "localip",
+      "type": "wm",
       "keyColor": "magenta",
-      "key": " Local IP",
-      "showIpv4": true,
-      "showIpv6": false,
-      "showMac": false,
-      "showLoop": false,
-      "showPrefixLen": true,
-      "showMtu": false,
-      "showSpeed": false,
-      "showFlags": false,
-      "compact": false,
-      "defaultRouteOnly": true,
-      "showAllIps": false,
-      "namePrefix": ""
+      "key": " Session",
+      "format": "lua:local a = ...; local n = a.prettyName:sub(1,1):upper() .. a.prettyName:sub(2):lower(); return n .. (a.version ~= '' and ' ' .. a.version or '') .. (a.protocolName ~= '' and ' (' .. a.protocolName .. ')' or '')"
     },
+    // {
+    //   "type": "localip",
+    //   "keyColor": "magenta",
+    //   "key": " Local IP",
+    //   "showIpv4": true,
+    //   "showIpv6": false,
+    //   "showMac": false,
+    //   "showLoop": false,
+    //   "showPrefixLen": true,
+    //   "showMtu": false,
+    //   "showSpeed": false,
+    //   "showFlags": false,
+    //   "compact": false,
+    //   "defaultRouteOnly": true,
+    //   "showAllIps": false,
+    //   "namePrefix": ""
+    // },
     {
       "type": "battery",
       "keyColor": "magenta",
@@ -111,11 +112,11 @@
       "keyColor": "cyan",
       "format": "{width}:{height}"
     },
-    "break",
-    {
-      "type": "custom",
-      "format": "\u001b[33m󰮯 {#dim_white}⚬ ⚬ ⚬ ⚬ ⚬ \u001b[32m󰊠 \u001b[34m󰊠 \u001b[31m󰊠 \u001b[36m󰊠 \u001b[35m󰊠 \u001b[37m󰊠 \u001b[97m󰊠 "
-    },
+    // "break",
+    // {
+    //   "type": "custom",
+    //   "format": "\u001b[33m󰮯 {#dim_white}⚬ ⚬ ⚬ ⚬ ⚬ \u001b[32m󰊠 \u001b[34m󰊠 \u001b[31m󰊠 \u001b[36m󰊠 \u001b[35m󰊠 \u001b[37m󰊠 \u001b[97m󰊠 "
+    // },
     "break"
   ]
 }
