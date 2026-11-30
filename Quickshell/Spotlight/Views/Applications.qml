@@ -37,8 +37,9 @@ ListView {
         required property var app
 
         readonly property bool active: root.currentIndex === _ApplicationItem.index
+        readonly property bool highlighted: active || containsMouse
 
-        onHoveredChanged: root.currentIndex = (containsMouse) ? _ApplicationItem.index : -1
+        // onHoveredChanged: root.currentIndex = (containsMouse) ? _ApplicationItem.index : -1
 
         property var resourceUsage: ({})
 
@@ -66,7 +67,7 @@ ListView {
             radius: Constants.radius
 
             colors.background: (_ApplicationItem.active) ? Constants.spotlight_color_background_active : Constants.color_transparent
-            colors.border: Qt.alpha(Constants.spotlight_color_border, (_ApplicationItem.active) ? 0.25 : 0)
+            colors.border: Qt.alpha(Constants.spotlight_color_border, (_ApplicationItem.highlighted) ? 0.25 : 0)
 
             RowLayout {
                 anchors.fill: parent
@@ -90,7 +91,7 @@ ListView {
                     styles.color_idle: Constants.spotlight_color_ink_muted
                     styles.color_active: Constants.spotlight_color_ink_active
 
-                    active: _ApplicationItem.active
+                    active: _ApplicationItem.highlighted
 
                     text: _ApplicationItem.name
                 }
@@ -114,7 +115,7 @@ ListView {
                     styles.color_idle: Constants.spotlight_color_ink_muted
                     styles.color_active: Constants.spotlight_color_ink_active
 
-                    active: _ApplicationItem.active
+                    active: _ApplicationItem.highlighted
                     opacity: (active) ? 0.70 : 0.50
 
                     text: "CPU: " + cpuPercent + "% | RAM: " + memoryGbytes.toFixed(2) + "GB (" + memoryPercent + "%)"
