@@ -1,7 +1,6 @@
 ## Issues (Bugs or Warnings)
 -  (Warning) `KeepAwakeControl` at `@Console/Views/Console.qml[184:13]`: Binding loop detected for property "active".
 
-***
 ## Improvements
 
 ### Restructure into domain-driven directories
@@ -68,7 +67,6 @@ Currently only showing performance modes a big block buttons.
 	- (Needs some research)
 - Change performance profile switcher to smaller almost tab-like switch
 
-***
 ## Ideation Corner
 
 ### Floating Panels / Single Panel
@@ -114,9 +112,8 @@ contentItem.transform: Rotation {
 }
 ```
 
-***
 ## Guides
-### Distrobox
+### `Distrobox`
 > Allows me to test applications or install packages based on other distributions
 
 A container wrapping tool that lets you run another Linux distribution inside your existing Linux system while tightly integrating it with your host - running with Docker for my installation, but can also use Podman.
