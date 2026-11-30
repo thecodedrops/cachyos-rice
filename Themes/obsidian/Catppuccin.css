@@ -260,6 +260,7 @@ body {
   /* Tabs */
   --tab-radius-active: 2px 2px 0 0;
   --tab-container-padding-start: 1px;
+  --tab-container-padding-end: 1px;
 }
 
 .theme-light,
