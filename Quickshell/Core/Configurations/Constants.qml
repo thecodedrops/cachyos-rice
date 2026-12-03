@@ -269,5 +269,7 @@ Singleton {
     readonly property bool   package_extraction_delete_originals:   false
 
     // System settings
-    readonly property string system_wallpaper_path:                 "/media/storage/Pictures/Mirror World - Neutral Zone - Resting Place.jpg"
+    readonly property string system_wallpaper_path:                 system_wallpaper_directory + system_wallpaper_file
+    readonly property string system_wallpaper_directory:            "/media/storage/Pictures/"
+    readonly property string system_wallpaper_file:                 "Wallpaper - Zenless Zone Zero - Astra Yao - Bobba Tea.jpg"
 }

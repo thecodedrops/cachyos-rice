@@ -8,15 +8,13 @@ layout_name = "dwindle"
 [[rule.window_rule]]
 app_id = "mpv"
 is_floating = 1
-width = 960
-height = 720
 
 # File Manager
 [[rule.window_rule]]
 app_id = "hyprfm"
 is_floating = 1
-width = 960
-height = 720
+width = 1024
+height = 820
 
 # GTK File Selection
 [[rule.window_rule]]
