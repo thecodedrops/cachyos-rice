@@ -131,3 +131,147 @@ distrobox enter cachy-sandbox
 
 ## From there use the terminal to treat it as a classic Linux installation
 ```
+
+#### `Nix`: Using flakes as sandbox
+The goal is to have a means of installing applications in a portable fashion, such that an application can be completely removed leaving no leftover files, configurations or any other form of dangling / orphan items.
+
+> Notes:
+> * Adding the current user to `nix users` allows it to communicate with the `nix-daemon`
+> * Logout or reboot is required so terminal session picks up the new `nix-users` group and loads `/etc/profile.d/nix.sh` into `PATH`.
+> * In case of **GPU or OpenGL ES error** when launching `nix run` on CachyOS, ephemeral `nixGL` commands can be used based on GPU brand to avoid installing anything permanently.
+
+##### Installation and dependencies (as per current system)
+```
+Package (24)                             New Version   Net Change  Download Size
+
+cachyos-extra-znver4/aws-c-auth          1.0.0-1.1       0.36 MiB       0.10 MiB
+cachyos-extra-znver4/aws-c-cal           1.0.0-2.1       0.15 MiB       0.04 MiB
+cachyos-extra-znver4/aws-c-common        1.0.2-1.1       0.99 MiB       0.22 MiB
+cachyos-extra-znver4/aws-c-compression   1.0.0-1.1       0.03 MiB       0.01 MiB
+cachyos-extra-znver4/aws-c-event-stream  1.0.0-1.1       0.16 MiB       0.04 MiB
+cachyos-extra-znver4/aws-c-http          1.0.0-1.1       0.62 MiB       0.19 MiB
+cachyos-extra-znver4/aws-c-io            1.0.0-1.1       0.57 MiB       0.15 MiB
+cachyos-extra-znver4/aws-c-mqtt          1.0.0-1.1       0.62 MiB       0.18 MiB
+cachyos-extra-znver4/aws-c-s3            1.3.0-1.1       0.46 MiB       0.15 MiB
+cachyos-extra-znver4/aws-c-sdkutils      1.0.0-1.1       0.16 MiB       0.06 MiB
+cachyos-extra-znver4/aws-checksums       1.0.1-1.1       0.16 MiB       0.09 MiB
+cachyos-extra-znver4/aws-crt-cpp         0.43.8-1.1      1.62 MiB       0.35 MiB
+cachyos-extra-znver4/editline            2.1.0-1.1       0.09 MiB       0.04 MiB
+cachyos-extra-znver4/hwloc               2.16.0-1.1      1.90 MiB       0.63 MiB
+cachyos-extra-znver4/libblake3           1.8.7-1.1       0.11 MiB       0.03 MiB
+cachyos-extra-znver4/libcpuid            0.8.2-1.1       0.43 MiB       0.12 MiB
+cachyos-extra-znver4/libgit2             1:1.9.7-2.1     3.65 MiB       1.19 MiB
+cachyos-extra-znver4/llhttp              9.3.1-1.1       0.11 MiB       0.03 MiB
+cachyos-extra-znver4/lowdown             3.2.1-1.1       2.09 MiB       0.46 MiB
+extra/nix-busybox                        1.37.0-1        1.24 MiB       0.67 MiB
+extra/nlohmann-json                      3.12.0-3        1.02 MiB       0.15 MiB
+cachyos-extra-znver4/onetbb              2023.2.0-1.1    2.21 MiB       0.45 MiB
+cachyos-extra-znver4/s2n-tls             1.7.11-2.1      1.72 MiB       0.37 MiB
+cachyos-extra-znver4/nix                 2.36.0-1.1     19.94 MiB       5.32 MiB
+
+Total Download Size:   11.03 MiB
+Total Installed Size:  40.42 MiB
+```
+
+##### Installing `nix` via `pacman` and configuring the system.
+```bash
+# Install the `nix` package: 
+sudo pacman -S nix
+
+# Add your user to the `nix-users` group.
+# New versions may no longer require this (and group will not exist).
+sudo usermod -aG nix-users $USER
+
+# Enable and start the Nix daemon:
+sudo systemctl enable --now nix-daemon.service
+# Requires logout and log back in (or reboot).
+
+# Verify Nix works:
+nix --version
+```
+
+##### Enabling Flakes - E.g. Installing `Luciole`
+```bash
+# Enable nix-command and flakes for the user.
+mkdir -p ~/.config/nix
+echo "experimental-features = nix-command flakes" > ~/.config/nix/nix.conf
+```
+```bash
+# Test Luciole directly from its flake without installing it.
+nix run github:noctalia-dev/luciole
+
+# (Optional) If you ever did install it persistently into your user profile with
+# `nix profile install github:noctalia-dev/luciole`
+# You can verify installed items anytime with `nix profile list`
+```
+
+##### Completely Remove Luciole (Zero App Leftovers)
+```bash
+# If installed into your profile, remove it first.
+# Skip this if you only used `nix run`.
+nix profile remove luciole
+# If the package name differs, check `nix profile list`
+# Pass the exact name or index number.
+
+# Wipe Luciole and all its downloaded dependencies from `/nix/store`:
+nix-collect-garbage -d
+
+# Remove any runtime config or cache Luciole itself created in your home folder:
+rm -rf ~/.config/luciole ~/.cache/luciole ~/.local/share/luciole
+
+# At this point, Luciole and every dependency it pulled are 100% gone from your drive.
+```
+
+##### Completely Remove Nix Itself (Zero System Leftovers)
+```bash
+# Stop and disable the Nix daemon and socket:
+sudo systemctl disable --now nix-daemon.service nix-daemon.socket
+
+# Remove your user from the `nix-users` group:
+sudo gpasswd -d $USER nix-users
+
+# Uninstall the `nix` package via `pacman`
+# This automatically removes
+# - /etc/profile.d/nix.sh
+# - systemd service files
+# - sysusers/tmpfiles hooks
+sudo pacman -Rns nix
+
+# Delete `/nix` and any remaining system configurations.
+# If you ever get a "Permission denied" error on read-only store files,
+# Run `sudo chmod -R u+w /nix` first
+sudo rm -rf /nix /etc/nix
+
+# Delete all user-level Nix folders and symlinks in your home directory:
+rm -rf ~/.config/nix ~/.cache/nix ~/.local/state/nix ~/.nix-profile ~/.nix-defexpr ~/.nix-channels
+
+# Remove the `nix-users` group and any `nixbld` system users
+# Just in case `pacman` left empty group/user entries behind).
+sudo groupdel nix-users 2>/dev/null || true
+for u in $(awk -F: '/^nixbld/ {print $1}' /etc/passwd); do sudo userdel "$u"; done
+sudo groupdel nixbld 2>/dev/null || true
+
+# Reload systemd and log out/back in.
+# Shell environment clears the old `NIX_*` environment variables.
+sudo systemctl daemon-reload
+```
+
+##### Troubleshooting
+```bash
+# `/nix` directory hasn't been initialized yet
+
+# 1. Initialize /nix/store and the SQLite database:
+sudo nix-store --init
+
+# 2. Restart the Nix daemon so it picks up the newly created /nix directory:bash
+sudo systemctl restart nix-daemon.socket nix-daemon.service
+
+# 3. Run Luciole:bash
+nix run github:noctalia-dev/luciole
+
+# Why this might happem:
+# When you installed nix via pacman, systemd-tmpfiles didn't trigger automatically before
+# the daemon started, so /nix/store didn't exist yet for your user or the daemon to open.
+```
+
+#### Local AI Guides
