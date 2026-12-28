@@ -20,11 +20,6 @@ ColumnLayout {
     readonly property int itemHeight: Constants.size
     readonly property int listViewHeight: 296
 
-    TextInput {
-        id: _ClipboardHelper
-        visible: false
-    }
-
 	FileView {
 	    id: _NotesFile
 	    path: Debug.uri(Constants.notes_storage_file_path)
@@ -79,6 +74,11 @@ ColumnLayout {
         
         persistNotes();
         return true;
+    }
+
+    TextInput {
+        id: _ClipboardHelper
+        visible: false
     }
 
     function copyToClipboard(text) {
