@@ -16,6 +16,12 @@ is_floating = 1
 width = 1024
 height = 820
 
+[[rule.window_rule]]
+app_id = "otter-file-manager"
+is_floating = 1
+width = 1200
+height = 960
+
 # GTK File Selection
 [[rule.window_rule]]
 app_id = "xdg-desktop-portal-gtk"

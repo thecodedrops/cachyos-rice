@@ -7,7 +7,8 @@ QT_QPA_PLATFORM = 						"Wayland;xcb"
 
 [var]
 TERMINAL =                              "footclient"
-FILE_MANAGER =                          "~/.local/apps/hyprfm/hyprfm"
+# FILE_MANAGER =                          "~/.local/apps/hyprfm/hyprfm"
+FILE_MANAGER =                          "~/.local/apps/otter-file-manager/otter.AppImage"
 
 [global]
 # Effects / Blur
@@ -40,8 +41,8 @@ no_border_when_single = 0
 
 # Effects / Focus States
 focus_color = 0xb4befeff
-focused_opacity = 0.95
-unfocused_opacity = 0.95
+focused_opacity = 1
+unfocused_opacity = 1
 
 # Appearance / Gaps
 gap_inner_horizontal = 6
