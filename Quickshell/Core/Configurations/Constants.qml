@@ -5,7 +5,7 @@ import QtQuick
 import Quickshell
 
 Singleton {
-    readonly property string namespace:                             "shell.basmati.rice"
+    readonly property string namespace:                             "shell.rice.basmati"
     readonly property string icons_directory:                       "/Assets"
 
     readonly property int    font_size:                             14
@@ -271,5 +271,7 @@ Singleton {
     // System settings
     readonly property string system_wallpaper_path:                 system_wallpaper_directory + system_wallpaper_file
     readonly property string system_wallpaper_directory:            "/media/storage/Pictures/"
-    readonly property string system_wallpaper_file:                 "Wallpaper - Zenless Zone Zero - Astra Yao - Bobba Tea.jpg"
+    readonly property string system_wallpaper_file:                 "Overlord - Albedo - 8F6E3FF4.png"
+
+    readonly property string notes_storage_file_path:				"~/Documents/qsnotes.json"
 }

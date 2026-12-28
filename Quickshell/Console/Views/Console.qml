@@ -254,6 +254,28 @@ StyledBox {
                 padding: Constants.padding
                 radius: Constants.icon_size
 
+                vector: "Folder.svg"
+
+                background_color: Constants.control_color_background_default
+                border_color: Constants.control_color_border_default
+
+                ink_color_idle: Constants.control_color_ink_default
+                ink_color_active: Constants.control_color_ink_active
+
+                active: root.content === notes_utility
+                onClicked: root.navigate(notes_utility)
+
+                Component {
+                    id: notes_utility
+                    NotesUtility { }
+                }
+            }
+
+            ClickableWithAccent {
+                size: Constants.icon_size
+                padding: Constants.padding
+                radius: Constants.icon_size
+
                 vector: "Applications.svg"
 
                 background_color: Constants.control_color_background_default
