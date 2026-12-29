@@ -20,7 +20,7 @@ WlSessionLockSurface {
 
     Image {
         anchors.fill: parent
-        source: Debug.uri(Constants.system_wallpaper_path)
+        source: Debug.uri(Constants.system_lock_wallpaper_file)
         fillMode: Image.PreserveAspectCrop
     }
 

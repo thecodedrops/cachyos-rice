@@ -20,10 +20,8 @@ ColumnLayout {
 
     property bool showHiddenApps: false
 
-    readonly property bool _CalculatorModeActive: _SearchTextField.text.startsWith("=")
-    readonly property string calcResult: _CalculatorModeActive
-        ? CalculatorService.evaluate(_SearchTextField.text.slice(1))
-        : ""
+    readonly property bool _CalculatorModeActive: _CalculationResult.length > 0
+    readonly property string _CalculationResult: CalculatorService.evaluate(_SearchTextField.text) ?? ""
 
     spacing: Constants.spacing
 
@@ -115,7 +113,7 @@ ColumnLayout {
             leftPadding: Constants.spotlight_icon_size + _padding + Constants.padding
             rightPadding: Constants.spotlight_icon_size
                 + _padding
-                + (root.calcResult.length > 0 ? _CalculatorPreviewLabel.implicitWidth + Constants.padding : 0)
+                + (root._CalculationResult.length > 0 ? _CalculatorPreviewLabel.implicitWidth + Constants.padding : 0)
 
             verticalAlignment: TextInput.AlignVCenter
 
@@ -141,8 +139,8 @@ ColumnLayout {
                 anchors.rightMargin: Constants.padding
                 anchors.verticalCenter: parent.verticalCenter
 
-                visible: root.calcResult.length > 0
-                text: root.calcResult
+                visible: root._CalculationResult.length > 0
+                text: root._CalculationResult
 
                 ink_color_idle: Qt.alpha(Constants.spotlight_color_ink_muted, 0.70)
                 ink_color_active: Qt.alpha(Constants.spotlight_color_ink_muted, 1)
@@ -209,8 +207,6 @@ ColumnLayout {
         model: _SearchResults
         spacing: root.spacing
         Layout.fillWidth: true
-
-        visible: !root._CalculatorModeActive
 
         item_height: Constants.spotlight_item_height
         page_size: root.page_size

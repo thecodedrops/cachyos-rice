@@ -25,8 +25,16 @@ ShellRoot {
     id: shell
 
     Process {
+        readonly property string wallpaper: Debug.uri(Constants.system_wallpaper_file)
+        
+        command: ["swaybg", "-i", wallpaper, "-m", "fill"]
+        
+        onWallpaperChanged: {
+            running = false;
+            running = true;
+        }
+
         running: true
-        command: ["swaybg", "-i", Debug.uri(Constants.system_wallpaper_path), "-m", "fill"]
     }
 
     IpcHandler {

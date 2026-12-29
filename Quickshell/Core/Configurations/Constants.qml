@@ -269,9 +269,8 @@ Singleton {
     readonly property bool   package_extraction_delete_originals:   false
 
     // System settings
-    readonly property string system_wallpaper_path:                 system_wallpaper_directory + system_wallpaper_file
-    readonly property string system_wallpaper_directory:            "/media/storage/Pictures/"
-    readonly property string system_wallpaper_file:                 "Overlord - Albedo - 8F6E3FF4.png"
+    readonly property string system_wallpaper_file:                 "/media/storage/Pictures/Mirror World - Neutral Zone - BEE19C52.png"
+    readonly property string system_lock_wallpaper_file:            "/media/storage/Pictures/Suzume - Door - CB332D98.png"
 
     readonly property string notes_storage_file_path:				"~/Documents/qsnotes.json"
 }

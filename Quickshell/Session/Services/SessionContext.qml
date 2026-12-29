@@ -8,6 +8,7 @@ import Quickshell.Wayland
 import Quickshell.Services.Polkit
 
 import qs.Core.Utilities
+
 Singleton {
     id: service
 
